@@ -1,0 +1,747 @@
+/* -------- Reset -------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background: #080808;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 10px 10%;
+}
+
+/* -------- Header -------- */
+#header {
+    width: 100%;
+    background-color: #080808;
+}
+
+.header-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* -------- Nav: logo top-left, hamburger top-right, same row -------- */
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 140px;
+    max-width: 30vw;
+    height: auto;
+    display: block;
+}
+
+nav i.fa-solid.fa-bars {
+    font-size: 26px;
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* -------- Nav Menu: slide-in drawer -------- */
+nav ul#sidemenu {
+    display: block;
+    background: #ff004f;
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    max-width: 80vw;
+    height: 100vh;
+    height: 100dvh;
+    padding-top: 60px;
+    z-index: 10;
+    transition: right 0.5s;
+}
+
+nav ul#sidemenu li {
+    display: block;
+    list-style: none;
+    margin: 25px;
+}
+
+nav ul#sidemenu li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+
+nav ul#sidemenu li a::after {
+    content: "";
+    width: 0;
+    height: 3px;
+    background: #fff;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: width 0.5s;
+}
+
+nav ul#sidemenu li a:hover::after {
+    width: 100%;
+}
+
+nav ul#sidemenu i.fa-solid.fa-xmark {
+    display: block;
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #fff;
+}
+
+/* -------- Hero Row: text left, photo right on desktop --------
+   Row direction is the DEFAULT (desktop). Mobile override below
+   flips this to a centered column via flex-direction + order. -------- */
+.hero-row {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(10px, 4vw, 40px);
+    margin-top: clamp(16px, 6vh, 60px);
+}
+
+.header-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    font-size: clamp(12px, 1.6vw, 26px);
+}
+
+.header-text p {
+    white-space: nowrap;
+}
+
+.header-text h1 {
+    font-size: clamp(18px, 4.6vw, 54px);
+    margin-top: 14px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.header-text h1 span.multiple-text {
+    color: #ff004f;
+    display: inline-block;
+    min-height: 1em;
+}
+
+#header .social-icons {
+    justify-content: flex-start;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* -------- Header Profile Photo -------- */
+/* object-fit: contain means the FULL photo is always shown at its
+   natural aspect ratio — nothing is ever cropped, no matter how the
+   subject is framed in the source image. Sized with clamp() so it
+   shrinks smoothly instead of ever being hidden or forced below text. */
+.header-image-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-photo {
+    display: block;
+    width: clamp(90px, 30vw, 340px);
+    height: auto;
+    max-height: 55vh;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 35px rgba(255, 0, 79, 0.3));
+}
+
+/* -------- About -------- */
+#about {
+    padding: 80px 0;
+    color: #ababab;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.about-col-1 {
+    flex-basis: 35%;
+}
+
+.about-col-1 img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.about-col-2 {
+    flex-basis: 60%;
+}
+
+.sub-title {
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.about-col-2 p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.tab-titles {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    margin: 20px 0 40px;
+}
+
+.tab-links {
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+
+.tab-links::after {
+    content: "";
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    transition: width 0.5s;
+}
+
+.tab-links.active-link::after {
+    width: 50%;
+}
+
+.tab-contents {
+    display: none;
+}
+
+.tab-contents.active-tab {
+    display: block;
+}
+
+.tab-contents ul li {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.tab-contents ul li span {
+    color: #ff004f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* -------- Services -------- */
+#services {
+    padding: 80px 0;
+    color: #ababab;
+}
+
+#services .sub-title {
+    text-align: center;
+}
+
+.services-list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service-box {
+    flex-basis: 30%;
+    background: #262626;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.service-box i {
+    font-size: 45px;
+    color: #ff004f;
+    margin-bottom: 20px;
+}
+
+.service-box h2 {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.service-box p {
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.service-box:hover {
+    background: #ff004f;
+    color: #fff;
+    transform: translateY(-10px);
+}
+
+.service-box:hover i {
+    color: #fff;
+}
+
+/* -------- Portfolio -------- */
+#portfolio {
+    padding: 80px 0;
+    color: #ababab;
+}
+
+#portfolio .sub-title {
+    text-align: center;
+}
+
+.work-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.work {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.work img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.5s;
+}
+
+.work:hover img {
+    transform: scale(1.1);
+}
+
+.work .layer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    background: rgba(255, 0, 79, 0.9);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.work:hover .layer {
+    opacity: 1;
+}
+
+.work .layer p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.work .layer a {
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 50%;
+    color: #ff004f;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* -------- Contact -------- */
+.contact-left {
+    flex-basis: 35%;
+}
+
+.contact-right {
+    flex-basis: 60%;
+}
+
+.contact-left p {
+    margin-top: 30px;
+}
+
+.contact-left p i {
+    color: #ff004f;
+    margin-right: 15px;
+    font-size: 25px;
+}
+
+.social-icons {
+    margin-top: 25px;
+    margin-bottom: 35px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #333;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Official brand colors, applied in link order:
+   Facebook, Instagram, LinkedIn, YouTube, Telegram */
+.social-icons a:nth-child(1) {
+    background: #1877f2;
+}
+
+.social-icons a:nth-child(2) {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icons a:nth-child(3) {
+    background: #0a66c2;
+}
+
+.social-icons a:nth-child(4) {
+    background: #ff0000;
+}
+
+.social-icons a:nth-child(5) {
+    background: #26a5e4;
+}
+
+.btn.btn2 {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #ff004f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn.btn2:hover {
+    background: #d60043;
+}
+
+.contact-right form {
+    width: 100%;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+/* -------- Form status message (works on all screen sizes) -------- */
+#msg {
+    display: block;
+    color: #61b752;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    min-height: 18px;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* -------- Copyright -------- */
+.copyright {
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+
+.copyright i {
+    color: #ff004f;
+}
+
+/* -------- Scroll to Top Button -------- */
+#scrollTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #ff004f;
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.3s, background 0.3s, transform 0.3s;
+}
+
+#scrollTop.show {
+    display: flex;
+    opacity: 1;
+}
+
+#scrollTop:hover {
+    background: #d60043;
+    transform: translateY(-5px);
+}
+
+/* -------- Responsive: Tablet -------- */
+@media only screen and (max-width: 992px) {
+    .service-box {
+        flex-basis: 47%;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE: MOBILE & SMALL SCREENS (under 768px)
+   Everything above this point is the desktop/base layout and
+   is left completely untouched, per the "don't break desktop"
+   requirement — this block only overrides what's needed. This
+   media query REPLACES the old 600px block from the original file.
+   ========================================================== */
+@media only screen and (max-width: 768px) {
+
+    /* ---- Header container spacing ---- */
+    .header-container {
+        padding-top: 15px;
+        padding-bottom: 25px;
+    }
+
+    /* ---- HERO: stack image above text, all centered ----
+       flex-direction: column turns the side-by-side row into a
+       stack. align-items: center centers both children horizontally
+       without needing separate width/margin rules on each child. */
+    .hero-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: clamp(16px, 4vh, 28px);
+        margin-top: 20px;
+    }
+
+    /* Reorder children with pure CSS (no HTML changes needed):
+       lower "order" value renders first in a flex container.
+       This puts the photo above the intro text on mobile only. */
+    .header-image-wrap {
+        order: -1;
+    }
+
+    .header-text {
+        order: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Allow the "Hello, It's Me" line to wrap/center instead of
+       being forced onto one line via white-space: nowrap */
+    .header-text p {
+        white-space: normal;
+    }
+
+    .header-text h1 {
+        font-size: clamp(22px, 6vw, 34px);
+    }
+
+    /* ---- Profile image: bigger + centered on mobile ----
+       Widened the clamp() range compared to desktop so the photo
+       reads as a real hero image rather than a small thumbnail. */
+    .header-photo {
+        width: clamp(180px, 55vw, 300px);
+        max-height: 45vh;
+        margin: 0 auto;
+    }
+
+    /* ---- Social icons: centered row, consistent gap ----
+       .social-icons already uses display:flex + gap:15px in the
+       base rules above, so we only need to recenter it here. */
+    #header .social-icons,
+    .social-icons {
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    /* ---- Section heading ---- */
+    .sub-title {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    /* ---- About: stack columns, center text & image ---- */
+    .about-col-1,
+    .about-col-2 {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .about-col-1 {
+        margin-bottom: 30px;
+    }
+
+    .about-col-1 img {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .about-col-2 {
+        font-size: 14px;
+    }
+
+    /* Center the Skills / Experience / Education tab nav */
+    .tab-titles {
+        justify-content: center;
+    }
+
+    .tab-links {
+        font-size: 16px;
+        margin: 0 10px;
+    }
+
+    /* Center each tab panel's list content */
+    .tab-contents ul li {
+        text-align: center;
+    }
+
+    /* ---- Services: single column ---- */
+    .service-box {
+        flex-basis: 100%;
+    }
+
+    /* ---- Portfolio: single column grid ---- */
+    .work-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Contact: center text, icons, and CTA button ---- */
+    .contact-left,
+    .contact-right {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .contact-left p {
+        justify-content: center;
+    }
+
+    /* .btn.btn2 is inline-block by default, so margin:auto alone
+       won't center it — text-align:center on the parent (above)
+       handles that; this just adds vertical breathing room. */
+    .contact-left .btn.btn2 {
+        margin-top: 15px;
+    }
+
+    .copyright {
+        font-size: 14px;
+    }
+
+    #scrollTop {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    nav ul#sidemenu {
+        width: 200px;
+        padding-top: 50px;
+    }
+
+    .logo {
+        width: 100px;
+    }
+}
+
+/* -------- Responsive: Small phones (extra tightening) -------- */
+@media only screen and (max-width: 400px) {
+    .container {
+        padding: 10px 5%;
+    }
+
+    .tab-links {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .btn.btn2 {
+        padding: 12px 28px;
+        font-size: 14px;
+    }
+
+    .hero-row {
+        gap: 14px;
+    }
+
+    .header-photo {
+        width: clamp(150px, 50vw, 220px);
+    }
+}

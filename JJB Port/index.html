@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Port | Bilisuma</title>
+
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- -------- Header Section -------- -->
+    <header id="header">
+        <div class="container header-container">
+            <nav>
+                <img src="logo.jpg" class="logo" alt="Bilisuma Garama Logo">
+
+                <ul id="sidemenu">
+                    <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+                    <li><a href="#header" onclick="closemenu()">Home</a></li>
+                    <li><a href="#about" onclick="closemenu()">About</a></li>
+                    <li><a href="#services" onclick="closemenu()">Services</a></li>
+                    <li><a href="#portfolio" onclick="closemenu()">Portfolio</a></li>
+                    <li><a href="#contact" onclick="closemenu()">Contact</a></li>
+                </ul>
+
+                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+            </nav>
+
+            <div class="hero-row">
+                <div class="header-text">
+                    <p>Hello, It's Me</p>
+                    <h1>
+                        Bilisuma Garama <br>
+                        And I'm a <span class="multiple-text">Web Developer</span>
+                    </h1>
+
+                    <!-- Social Icons at Home -->
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1Cuui4t7CM/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com/@bilisumatech1?si=U_ScxCXlL8xsvc-1" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://t.me/bilisumatech1" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+                </div>
+
+                <div class="header-image-wrap">
+                    <img class="header-photo" src="Developer_image.png" alt="Bilisuma Garama">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- -------- About Section -------- -->
+    <section id="about">
+        <div class="container">
+            <div class="row">
+
+                <div class="about-col-1">
+                    <img src="about.png" alt="Portrait of Bilisuma Garama">
+                </div>
+
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>
+                        I am Bilisuma Garama, a Computer Science student at Ambo University and an aspiring Web Developer. I specialize in HTML, CSS, and JavaScript, building responsive, modern, and user-friendly websites. I am passionate about learning new technologies and improving my web development skills through real-world projects.
+                    </p>
+
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('skills', this)">Skills</p>
+                        <p class="tab-links" onclick="opentab('experience', this)">Experience</p>
+                        <p class="tab-links" onclick="opentab('education', this)">Education</p>
+                    </div>
+
+                    <!-- SKILLS CONTENT -->
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li><span>Web Development</span><br>HTML, CSS, JavaScript</li>
+                            <li><span>YouTube Content Creation</span><br>Creating educational and technology videos</li>
+                            <li><span>Video Editing</span><br>Editing high-quality videos for YouTube and social media</li>
+                        </ul>
+                    </div>
+
+                    <!-- EXPERIENCE CONTENT -->
+                    <div class="tab-contents" id="experience">
+                        <ul>
+                            <li><span>2025 - Present</span><br>Web Developer – Building responsive and modern websites</li>
+                            <li><span>2024 - Present</span><br>YouTube Content Creator – Sharing technology and programming content</li>
+                            <li><span>2024 - Present</span><br>Video Editor – Editing videos for YouTube and digital platforms</li>
+                        </ul>
+                    </div>
+
+                    <!-- EDUCATION CONTENT -->
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>2023 - Present</span><br>B.Sc. in Computer Science, Ambo University</li>
+                            <li><span>Specialization</span><br>HTML, CSS, JavaScript</li>
+                            <li><span>Learning</span><br>PHP, Responsive Web Design, and Modern Web Technologies</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------- Services Section -------- -->
+    <section id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+
+            <div class="services-list">
+                <div class="service-box">
+                    <i class="fa-solid fa-code"></i>
+                    <h2>Web Development</h2>
+                    <p>Building responsive, modern, and user-friendly websites using HTML, CSS, and JavaScript.</p>
+                </div>
+
+                <div class="service-box">
+                    <i class="fa-solid fa-video"></i>
+                    <h2>Video Editing</h2>
+                    <p>Editing high-quality videos for YouTube and social media platforms.</p>
+                </div>
+
+                <div class="service-box">
+                    <i class="fa-brands fa-youtube"></i>
+                    <h2>YouTube Content Creation</h2>
+                    <p>Creating educational and technology-focused content for a growing audience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------- Portfolio Section -------- -->
+    <section id="portfolio">
+        <div class="container">
+            <h1 class="sub-title">My Portfolio</h1>
+
+            <div class="work-list">
+                <div class="work">
+                    <img src="portfolio-1.png" alt="Portfolio project 1">
+                    <div class="layer">
+                        <p>Personal Portfolio Website</p>
+                        <a href="#" target="_blank" aria-label="View project 1"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="portfolio-2.png" alt="Portfolio project 2">
+                    <div class="layer">
+                        <p>Responsive Landing Page</p>
+                        <a href="#" target="_blank" aria-label="View project 2"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="portfolio-3.png" alt="Portfolio project 3">
+                    <div class="layer">
+                        <p>YouTube Channel Design</p>
+                        <a href="#" target="_blank" aria-label="View project 3"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="portfolio-4.png" alt="Portfolio project 4">
+                    <div class="layer">
+                        <p>Video Editing Showcase</p>
+                        <a href="#" target="_blank" aria-label="View project 4"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------- Contact Section -------- -->
+    <section id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <h1 class="sub-title">Contact Me</h1>
+                    <p><i class="fa-regular fa-envelope"></i> bilisumagarama1@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> 0914827255</p>
+
+                    <!-- Social Icons at Contact -->
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1Cuui4t7CM/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com/@bilisumatech1?si=U_ScxCXlL8xsvc-1" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://t.me/bilisumatech1" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+
+                    <a href="CV_files" download class="btn btn2">Download CV</a>
+                </div>
+
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your email" required>
+                        <textarea name="Message" rows="6" placeholder="Your message" required></textarea>
+                        <button type="submit" class="btn btn2">Submit</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+
+        <footer class="copyright">
+            <p>Copyright &copy; Bilisuma Garama | SW Dev</p>
+        </footer>
+    </section>
+
+    <!-- -------- Scroll to Top Button -------- -->
+    <a href="#header" id="scrollTop" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- -------- Scripts -------- -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="script.js"></script>
+    <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxnj6qEVrvmNGIJKBJ969AcF8bmLLmuLFXv9CZe2_BpsxPXhIu8RfcthdIcggd8UZ0z/exec'
+    const form = document.forms['submit-to-google-sheet']
+    const msg = document.getElementById("msg")
+
+    form.addEventListener('submit', e => {
+        e.preventDefault()
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+            .then(() => {
+                msg.style.color = "#61b752"
+                msg.textContent = "Message sent successfully"
+                form.reset()
+            })
+            .catch(error => {
+                msg.style.color = "#ff004f"
+                msg.textContent = "Something went wrong. Please try again."
+                console.error('Error!', error.message)
+            })
+            .finally(() => {
+                setTimeout(function(){
+                    msg.textContent = ""
+                }, 5000)
+            })
+    })
+    </script>
+</body>
+</html>
